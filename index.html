@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telur Gulung Legend ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo-wrapper">
+            <img src="logo_bagas-removebg-preview.png" alt="Logo Telur Gulung" class="main-logo">
+        </div>
+        <div class="brand-badge">Jajanan Hits 🍢</div>
+        <h1>Telur Gulung ✨</h1>
+        <p>Gurih, Lembut, & Bikin Nagih! 🤤</p>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <div class="image-container">
+                <img src="poster bagas.jpeg" alt="Poster Telur Gulung" class="poster-image">
+            </div>
+            
+            <div class="content">
+                <div class="price-tag">Rp 1.000 <small>/pcs</small></div>
+                <h3>Kenapa Harus Telur Gulung Kami? 🤔</h3>
+                <p class="desc">
+                    Dibuat dari telur segar pilihan dengan teknik gulung legendaris! ✨ Teksturnya yang *fluffy* dipadukan dengan saus rahasia yang pedas-manis-gurih. Sekali gigit, nostalgia masa kecil langsung terasa! 😋🍯
+                </p>
+
+                <div class="order-box">
+                    <input type="text" id="nama" placeholder="Tulis nama kamu di sini ✨" required>
+                    
+                    <div class="counter-label">Mau borong berapa tusuk? 👇</div>
+                    <input type="number" id="jumlah" value="10" min="1" oninput="hitungTotal()">
+                    
+                    <div class="total-bar">
+                        <span>Estimasi Total:</span>
+                        <span id="display-total">Rp 10.000</span>
+                    </div>
+
+                    <button onclick="orderWA()" class="btn-order">
+                        Gak Pake Lama, Pesan Sekarang! 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>🍢 Telur Gulung Estetik &copy; 2026</p>
+    </footer>
+
+    <script>
+        const HARGA = 1000;
+
+        function hitungTotal() {
+            const jml = document.getElementById('jumlah').value;
+            const total = (jml * HARGA).toLocaleString('id-ID');
+            document.getElementById('display-total').innerText = `Rp ${total}`;
+        }
+
+        function orderWA() {
+            const noWA = "628815499737";
+            const nama = document.getElementById('nama').value;
+            const jml = document.getElementById('jumlah').value;
+            const total = (jml * HARGA).toLocaleString('id-ID');
+
+            if (!nama) {
+                alert("Boleh tau nama kamu siapa? Biar makin akrab ✨");
+                return;
+            }
+
+            const teks = `Halo Admin Telur Gulung! %0A%0ASelamat Datang di pesanan saya! Saya udah laper banget mau jajan nih.. %0A%0A*Data Pemesan:*%0ANama: ${nama}%0AJumlah: ${jml} tusuk%0ATotal: Rp ${total}%0A%0AMohon segera digulung ya kak, ditunggu kirimannya! `;
+
+            window.open(`https://wa.me/${noWA}?text=${teks}`, '_blank');
+        }
+    </script>
+</body>
+</html>
